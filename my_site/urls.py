@@ -15,8 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # blog.urls is folder path
+    # no path here so that localhost:8000/ directly opens on the blog page as the landing page
+    path("", include("blog.urls"))
 ]
