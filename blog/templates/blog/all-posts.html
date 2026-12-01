@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %} 
+{% block title %}
 All My Posts
-{% endblock %} 
+{% endblock %}
 
 {% block css_files %}
   <link rel="stylesheet" href="{% static "blog/post.css" %}" />
@@ -16,6 +16,11 @@ All My Posts
 
   <ul>
     {% for post in all_posts %}
+    {% comment %}
+    > The include tag lets you insert one HTML template inside another.
+    % It is used for reusable UI components—like navigation bars, footers, or product cards.
+    # So you don't have to copy and paste the same HTML across dozens of pages.
+ {% endcomment %}
       {% include "blog/includes/post.html" %}
     {% endfor %}
   </ul>

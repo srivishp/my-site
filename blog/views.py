@@ -90,6 +90,17 @@ def posts(request):
 
 
 def post_detail(request, slug):
+    # > next() just runs the for loop here
+    # % Loop through all_posts one by one and return the first post whose 'slug' matches the URL slug.
+    # # Uses next() with a generator so it stops checking as soon as a match is found.
+    # * Regular for loop (4 lines)
+    # for post in all_posts:
+    # if post['slug'] == slug:
+    #     identified_post = post
+    #     break  # Stops the loop early
+    # ? Using next() simply squishes those 4 lines into 1 clean line.
+    # ? next() does the exact same job as the break statement—grabbing the match and stopping early.
+
     identified_post = next(post for post in all_posts if post['slug'] == slug)
     return render(request, "blog/post-detail.html", {
         "post": identified_post
